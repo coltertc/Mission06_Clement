@@ -1,0 +1,65 @@
+@*
+    Form page for entering a new movie into the collection.
+*@
+
+@model Movie
+
+@{
+    ViewData["Title"] = "Enter New Movies";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post">
+    @* Lists all validation errors when required fields are missing or invalid. *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+    @* Required fields: Category, Title, Year, Director, Rating. *@
+    <label asp-for="Category">Category:</label>
+    <input asp-for="Category" />
+    <span asp-validation-for="Category" class="text-danger"></span>
+    <br />
+    <label asp-for="Title">Title:</label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+    <br />
+    <label asp-for="Year">Year:</label>
+    <input asp-for="Year" />
+    <span asp-validation-for="Year" class="text-danger"></span>
+    <br />
+    <label asp-for="Director">Director:</label>
+    <input asp-for="Director" />
+    <span asp-validation-for="Director" class="text-danger"></span>
+    <br />
+    <label asp-for="Rating">Rating:</label>
+    <select asp-for="Rating">
+        <option value="">-- Select --</option>
+        <option>G</option>
+        <option>PG</option>
+        <option>PG-13</option>
+        <option>R</option>
+    </select>
+    <span asp-validation-for="Rating" class="text-danger"></span>
+    <br />
+    @* Optional: Was the movie edited (e.g., for TV)? *@
+    <label asp-for="Edited">Edited:</label>
+    <select asp-for="Edited" >
+        <option value="">-- Select --</option>
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+    </select>
+    <br />
+    @* Optional: Who the movie was lent to. *@
+    <label asp-for="LentTo">Lent To:</label>
+    <input asp-for="LentTo" />
+    <br />
+    @* Optional; max 25 characters. *@
+    <label asp-for="Notes">Notes</label>
+    <input maxlength="25" asp-for="Notes" />
+    <br />
+    <button type="submit">Submit Movie</button>
+</form>
+
+@* Enables client-side validation so errors show before form is submitted. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
