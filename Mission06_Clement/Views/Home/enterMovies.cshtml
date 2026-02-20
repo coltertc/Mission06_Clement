@@ -13,17 +13,25 @@
 <form method="post">
     @* Lists all validation errors when required fields are missing or invalid. *@
     <div asp-validation-summary="All" class="text-danger"></div>
-    @* Required fields: Category, Title, Year, Director, Rating. *@
-    <label asp-for="Category">Category:</label>
-    <input asp-for="Category" />
-    <span asp-validation-for="Category" class="text-danger"></span>
+    @* Hidden MovieId: used when editing an existing movie so the correct record is updated. *@
+    <input type="hidden" asp-for="MovieId" />
+
+    @* Category dropdown populated from ViewBag.Categories (required for new movies). *@
+    <select asp-for="CategoryId">
+        <option value="">Select a Category</option>
+        @foreach (Category c in ViewBag.Categories)
+        {
+            <option value="@c.CategoryId">@c.CategoryName</option>
+        }
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
     <br />
     <label asp-for="Title">Title:</label>
     <input asp-for="Title" />
     <span asp-validation-for="Title" class="text-danger"></span>
     <br />
     <label asp-for="Year">Year:</label>
-    <input asp-for="Year" />
+    <input type="number" min="1888" asp-for="Year" />
     <span asp-validation-for="Year" class="text-danger"></span>
     <br />
     <label asp-for="Director">Director:</label>
@@ -40,17 +48,23 @@
     </select>
     <span asp-validation-for="Rating" class="text-danger"></span>
     <br />
-    @* Optional: Was the movie edited (e.g., for TV)? *@
+    @* Required: Was the movie edited (e.g., for TV)? *@
     <label asp-for="Edited">Edited:</label>
-    <select asp-for="Edited" >
-        <option value="">-- Select --</option>
-        <option value="true">Yes</option>
+    <select asp-for="Edited"  required>
         <option value="false">No</option>
+        <option value="true">Yes</option>
     </select>
     <br />
     @* Optional: Who the movie was lent to. *@
     <label asp-for="LentTo">Lent To:</label>
     <input asp-for="LentTo" />
+    <br />
+    @* Required: Whether the movie has been copied to Plex. *@
+    <label asp-for="CopiedToPlex">Copied To Plex:</label>
+    <select asp-for="CopiedToPlex" required>
+        <option value="false">No</option>
+        <option value="true">Yes</option>
+    </select>
     <br />
     @* Optional; max 25 characters. *@
     <label asp-for="Notes">Notes</label>

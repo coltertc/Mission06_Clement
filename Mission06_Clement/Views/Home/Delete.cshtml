@@ -1,0 +1,17 @@
+@*
+    Delete confirmation page: shows the movie title and lets the user confirm or cancel deletion.
+*@
+@{
+}
+@model Movie
+
+<h2>Confirm Deletion</h2>
+<h3>@Model.Title</h3>
+
+<form method="post">
+    @* Pass the movie ID so the POST action knows which record to remove. *@
+    <input type="hidden" asp-for="MovieId" />
+
+    <button type="submit">Delete</button>
+    <a class="btn btn-info" asp-controller="Home" asp-action="MovieTable">Cancel</a>
+</form>
